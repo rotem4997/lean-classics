@@ -6,7 +6,7 @@ Rotem Ashkenazi, written with Claude. Here `A = {n ≥ 2 : n | F_1 + ⋯ + F_n} 
 ## Question 1.20 (Luca–Marques) and 1.21: three consecutive elements of A
 
 `tri.c` tests every `n ≤ 10^10` with `n ≡ 0, 13, 23 (mod 24)`. By the paper's Theorem 1.24, the
-first element of any triple satisfies this. **No triple exists below 10^10.** Pairs `n, n+1 ∈ A` do
+first element of any triple satisfies this. **No triple exists below 3·10^10.** Pairs `n, n+1 ∈ A` do
 occur.
 
 ## Conjecture 1.28: no odd m ≥ 5 has F_m ∈ A
@@ -26,5 +26,6 @@ occur.
   are no solutions: for `a = -3`, which gives the same discriminant 41, there is an odd solution,
   `m = 20017 = 37·541`.
 
-Open: a proof for all odd `m`, and the asymmetry between `a = 3` (no odd solution found) and
-`a = -3`.
+The mirror condition `F_m ≡ +3 (mod m)` has odd solutions (`20017`, `78393197`; `asym.c`).
+So the absence of solutions for `+3` up to `10^10` looks like rarity, not a structural obstruction.
+A proof of Conjecture 1.28 needs a further idea.
