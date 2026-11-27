@@ -126,3 +126,29 @@ and `Nat.fib_add`. It is stated without Lucas numbers or `z(p)`: every prime `p 
   * `8.3·10⁻⁵` at `10¹²`
   * `1.5·10⁻⁵` at `10¹⁴`
   * `1.0·10⁻⁶` at `10¹⁶`
+
+## The square family, and why it never gives a triple
+
+**Proposition 2.** Let `k` be even, with `p = k−1` and `q = k+1` both prime and `k ≡ 3 (mod 5)`.
+Then `k² − 1 ∈ A`.
+
+**Proof.** Since `p ≡ 2 (mod 5)`, `(5/p) = −1`, so the Pisano period `π(p)` divides `2(p+1) = 2k`.
+Since `k` is even, `k² ≡ 0 (mod 2k)`. So `F_{k²+1} ≡ F_1 = 1 (mod p)`. Since `q ≡ 4 (mod 5)`,
+`(5/q) = 1`, so `π(q) | q−1 = k`. Then `k²+1 ≡ 1 (mod k)`, so `F_{k²+1} ≡ 1 (mod q)`. By CRT,
+`k²−1 | F_{k²+1} − 1`. ∎
+
+**No triple.** In this family, `k² + 1 ≡ 0 (mod 5)`. Odd elements of A are never divisible by 5
+(Theorem 1.23), so `k² + 1 ∉ A`. The other window `(k²−2, k²−1, k²)` needs `k² − 2 ∈ A`. When
+`24 | k²` this is `≡ 22 (mod 24)`, which Theorem 1.23(1) excludes for even elements. So no square
+in this family is part of a triple.
+
+**Data.** The scan up to `k = 3·10⁹` finds 3,115 pairs `(k²−1, k²)`:
+
+| `k mod 5` | pairs | structure |
+|---|---|---|
+| `3` | 2,886 | 2,864 have `k ± 1` twin primes (Proposition 2). All have `5 ∣ k²+1`, so they are blocked. |
+| `2` | 2 | `5 ∣ k²+1`, so blocked. |
+| `0` | 227 | 223 have `k+1` prime. Then `(5/(k+1)) = 1` and `π(k+1) ∣ k`, so that factor is automatic. |
+
+The 227 pairs with `5 ∣ k` are the only square pairs that could extend to a triple. None does:
+33 of them have `k² + 1` prime, and the rest fail the test directly.
