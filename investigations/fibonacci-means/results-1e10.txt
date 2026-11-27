@@ -1,0 +1,14 @@
+tri.c  (Question 1.20 / 1.21: n, n+1, n+2 all in A, A = {n >= 2 : n | F_{n+2} - 1})
+range [1,100000000): A-candidates 34435, pairs(n,n+1) 42
+range [100000000,5050000000): A-candidates 298299, pairs(n,n+1) 74
+range [5050000000,10000000000): A-candidates 159693, pairs(n,n+1) 22
+-> no TRIPLE lines: no n <= 10^10 with n, n+1, n+2 in A.
+(Only n = 0, 13, 23 mod 24 are tested as the first element, by Theorem 1.24; "A-candidates" and
+"pairs" count only those n.)
+
+c128.c  (Conjecture 1.28: no odd m >= 5 with F_m in A)
+[5,2000000) weaker-condition count 0
+[2000001,5000000000) weaker-condition count 0
+[5000000001,10000000000) weaker-condition count 0
+-> no HIT lines, and not even the weaker condition m | F_m + 3 (3 !| m) / m | F_m + 4 (3 | m)
+   holds for any odd 5 <= m <= 10^10.
