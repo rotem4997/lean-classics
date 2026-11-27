@@ -22,3 +22,4 @@ import LeanClassics.ThabitIbnQurra
 import LeanClassics.VanAubel
 import LeanClassics.VanSchooten
 import LeanClassics.Wolstenholme
+import LeanClassics.RiemannSeries
