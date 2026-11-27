@@ -182,3 +182,38 @@ is highly divisible, so many small primes have `π(p) | e`. This makes `e−1 �
 cases. For random `e ≡ 0 (mod 24)` of the same size the rate is **20%**.
 
 Triples need exactly the disfavoured (even, odd) pair, so this mechanism works against them.
+
+## Trying to construct an (even, odd) pair
+
+A triple needs a pair `e, e+1 ∈ A` with `e` even. No such pair exists below `5·10¹⁰`.
+
+* **Subset products** (`pis.c`, `mitm.cpp`, the Erdős–Chernick idea). Take primes `p ≤ 2·10⁷`
+  with `π(p) | L`, where `L ≡ 4 (mod 8)` and `3 ∤ L`. Use meet-in-the-middle to find squarefree
+  products `n ≡ −3 (mod L)` with `n ≡ 1 (mod 24)`. Such an `n` lies in A automatically, since
+  `F_{n+2} ≡ F_{−1} = 1` modulo each of its primes. Then test `n − 1`.
+  * Across 400 moduli `L`, only 4 such `n < 9·10¹⁸` exist.
+  * The target class is too thin, so the construction cannot produce odd members `≡ 1 (mod 24)`
+    in bulk.
+* **Windows around squares** (`sqw.c`). For every `j < 3·10⁹`, the scan checks every allowed triple
+  start `n ∈ [j²−4, j²+2]`, first testing its (even, odd) pair. **The scan makes 3.7·10⁹ window tests and finds no (even, odd) pair and no triple near any square below `9·10¹⁸`.** It covers the algebraic families
+  `e = j² − 4 = (j−2)(j+2)` and `e + 1 = j² − 1` with `j ≡ 4, 8 (mod 12)`.
+
+## Heuristic count
+
+Two densities set the expected number of (even, odd) pairs.
+
+* **Odd elements `≡ 1 (mod 24)`.** There are 3 up to `10⁹`, 7 up to `10¹⁰` and 16 up to `5·10¹⁰`.
+  The count grows like `x^β` with `β ≈ 0.4–0.5`.
+* **`P(e ∈ A)` for `e ≡ 0 (mod 24)` near `x`.** This decays like `x^{−γ}` with `γ ≈ 0.4–0.5`.
+  The samples are `6.6·10⁻⁴` at `10¹⁰`, `8.3·10⁻⁵` at `10¹²` and `1.5·10⁻⁵` at `10¹⁴`.
+
+Treating the two as independent gives about **0.01 (even, odd) pairs per decade** above `5·10¹⁰`.
+The period mechanism above lowers this further. So the expected number up to `10¹⁰⁰` is about 1.
+
+A triple needs one more neighbour in A on top of the pair. That neighbour is either an odd
+element `≡ 23 (mod 24)`, with density about `10⁻⁵` at `10⁷` and falling, or an even element
+`≡ 2 (mod 24)`, which is rarer still. The expected number of triples is far below `10⁻⁶` over any
+conceivable range.
+
+**Heuristic conclusion.** The answer to Question 1.20 is probably **no**: there are no three
+consecutive elements of A. This is a heuristic with fitted exponents, not a proof.
