@@ -1,0 +1,12 @@
+AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak
+RowlandSequence.rowland_diff_eq_one_or_prime
+GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path
+BurningNumberConjecture.burning_number_conjecture.variants.path
+TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
+Erdos292.erdos_292.variants.mul
+Erdos292.erdos_292.variants.two_mul
+Erdos292.erdos_292.variants.prime_pow
+Erdos151.erdos_151.variants.cliqueFree_three
+Erdos151.erdos_151.variants.sqrt_bound
+Erdos318.erdos_318.variants.contain_single_even
+Erdos318.erdos_318.parts.i
