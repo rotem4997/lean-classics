@@ -1,6 +1,7 @@
 # Classic theorems, formalized in Lean 4
 
-Machine-checked Lean 4 + Mathlib proofs of classical theorems that had no Lean formalization.
+Machine-checked Lean 4 + Mathlib proofs of classical theorems that, when written, were listed as
+unformalized in Mathlib's `docs/1000.yaml` and had no Lean proof I could find.
 Each file states the theorem in Mathlib's language, has a module docstring with the proof idea,
 and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -11,6 +12,32 @@ and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`
 | **Rédei's theorem** (1934) | Every finite tournament has a Hamiltonian path | `LeanClassics/Redei.lean` |
 | **Bondy's theorem** (1972) | `n` distinct subsets of an `n`-set stay distinct after deleting some element | `LeanClassics/BondySets.lean` |
 
+### Batch 2 (19 theorems)
+
+| Theorem | Main declaration(s) | File |
+|---|---|---|
+| Van Aubel's theorem | `VanAubel.sub_eq_I_mul`, `VanAubel.norm_eq` | `VanAubel.lean` |
+| Napoleon's theorem | `Napoleon.equilateral` | `Napoleon.lean` |
+| Pompeiu's theorem | `Pompeiu.triangle_inequalities` | `Pompeiu.lean` |
+| Nicomachus's theorem | `Nicomachus.sum_range_pow_three` | `Nicomachus.lean` |
+| Euler's rotation theorem | `EulerRotation.exists_fixed_axis` | `EulerRotation.lean` |
+| Thābit ibn Qurra's rule | `ThabitIbnQurra.amicable` | `ThabitIbnQurra.lean` |
+| Monge's theorem | `Monge.collinear_extCenter` | `Monge.lean` |
+| Stolz–Cesàro theorem | `StolzCesaro.tendsto_div` | `StolzCesaro.lean` |
+| Kőnig's theorem (bipartite) | `Konig.card_le_of_isMatching_of_isCover`, `Konig.exists_isMatching_isCover_card_eq` | `Konig.lean` |
+| Hinge theorem | `Hinge.dist_lt_dist` | `Hinge.lean` |
+| Angle bisector theorem | `AngleBisector.dist_mul_eq` | `AngleBisector.lean` |
+| Wolstenholme's theorem | `Wolstenholme.choose_modEq` | `Wolstenholme.lean` |
+| Midy's theorem | `Midy.halves_add` | `Midy.lean` |
+| Gauss–Markov theorem | `GaussMarkov.posSemidef_sub` | `GaussMarkov.lean` |
+| Mirsky–Newman theorem | `MirskyNewman.not_injective` | `MirskyNewman.lean` |
+| Hjelmslev's theorem | `Hjelmslev.collinear_midpoints` | `Hjelmslev.lean` |
+| Intercept theorem | `Intercept.parallel_iff` | `Intercept.lean` |
+| Van Schooten's theorem | `VanSchooten.dist_eq_add` | `VanSchooten.lean` |
+| Lami's theorem | `Lami.norm_mul_sin` | `Lami.lean` |
+
+All files live in `LeanClassics/`.
+
 ```bash
 lake exe cache get
 lake build
@@ -18,7 +45,7 @@ lake build
 
 ## Part of a larger set
 
-These four complete a set of ten formalizations, all written with Claude (Anthropic) under my
+Together with the projects below this is a set of 29 formalizations, all written with Claude (Anthropic) under my
 direction:
 
 | # | Result | Repository | Linked from |
@@ -30,5 +57,6 @@ direction:
 | 5 | Gyárfás: `Pₜ`-free graphs are χ-bounded | [gyarfas-path-lean](https://github.com/rotem4997/gyarfas-path-lean) | formal-conjectures PR #8433 |
 | 6 | Brooks' theorem, `χ(G) ≤ Δ(G)` | [brooks-lean](https://github.com/rotem4997/brooks-lean) | Mathlib 1000+ theorems PR #46631 |
 | 7–10 | Mycielski, Proth, Rédei, Bondy | this repository | Mathlib 1000+ theorems PR #46631 |
+| 11–29 | Batch 2 above | this repository | — |
 
 — Rotem Ashkenazi

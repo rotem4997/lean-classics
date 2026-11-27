@@ -1,6 +1,24 @@
+-- Root module: imports every formalization in the collection.
+import LeanClassics.AngleBisector
+import LeanClassics.BondySets
+import LeanClassics.EulerRotation
+import LeanClassics.GaussMarkov
+import LeanClassics.Hinge
+import LeanClassics.Hjelmslev
+import LeanClassics.Intercept
+import LeanClassics.Konig
+import LeanClassics.Lami
+import LeanClassics.Midy
+import LeanClassics.MirskyNewman
+import LeanClassics.Monge
 import LeanClassics.Mycielski
+import LeanClassics.Napoleon
+import LeanClassics.Nicomachus
+import LeanClassics.Pompeiu
 import LeanClassics.Proth
 import LeanClassics.Redei
-import LeanClassics.BondySets
-
-/-! # Classic theorems, formalized in Lean 4 -/
+import LeanClassics.StolzCesaro
+import LeanClassics.ThabitIbnQurra
+import LeanClassics.VanAubel
+import LeanClassics.VanSchooten
+import LeanClassics.Wolstenholme
