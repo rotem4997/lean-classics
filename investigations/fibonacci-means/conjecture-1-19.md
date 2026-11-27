@@ -1,6 +1,15 @@
 # A short proof of Conjecture 1.19 (Mandal–Mohan)
 
-Rotem Ashkenazi, written with Claude. **This is a draft that has not been independently checked.**
+Rotem Ashkenazi, written with Claude.
+
+**This proof is checked in Lean 4 with Mathlib:** `LeanClassics/FibHarmonic.lean`, theorem
+`FibHarmonic.conjecture_1_19`. It depends only on the axioms `propext`, `Classical.choice` and
+`Quot.sound`. The Lean proof uses `Nat.fib_gcd` and Bertrand's postulate
+(`Nat.exists_prime_lt_and_le_two_mul`).
+
+**Prior-art check (28 Nov 2026).** arXiv:2611.32519 is at v1, posted 24 Nov 2026. Web searches
+find no follow-up paper and no OEIS note that resolves Conjecture 1.19. The closest OEIS entries,
+A250743 and A250744, list the numerators and denominators for `k = 1`.
 
 **Conjecture 1.19** (arXiv:2611.32519). Let `k ≥ 3`. Then
 `n^k / (1/F_1^k + ⋯ + 1/F_n^k)` is an integer if and only if `n = 1, 2`.
