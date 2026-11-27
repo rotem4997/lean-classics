@@ -90,6 +90,14 @@ below `5·10¹⁰` satisfies the Proposition.
 
 The Proposition is not in Mandal–Mohan. We have not checked whether it appears in earlier literature.
 
+## Lean proof
+
+`LeanClassics/FibTwoAdic.lean` proves the Proposition (`FibTwoAdic.two_adic`). It also proves the
+corollary that `3, 7, 23, 43, 47` never divide such `n` (`FibTwoAdic.small_primes`). Both depend
+only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The proof uses Cassini's identity
+and `Nat.fib_add`. It is stated without Lucas numbers or `z(p)`: every prime `p ∣ n` divides some
+`F_c` with `c > 0` and `4 ∤ c`.
+
 ## Computations (this round)
 
 * `eo.c` checks all even `e ≤ 10⁷` for `e, e+1 ∈ A`. Result: none.
@@ -107,3 +115,14 @@ The Proposition is not in Mandal–Mohan. We have not checked whether it appears
     dominant family is `(k²−1, k²)` with `k ± 1` twin primes. It cannot extend to
     `k² + 1 ∈ A`, because `k ≡ ±2 (mod 5)` forces `5 | k²+1`, and odd elements of A are not
     divisible by 5 (Theorem 1.23).
+* `sq.c` searches along the squares, where most consecutive pairs live. Here `k ≡ 0 (mod 12)`,
+  `k < 3·10⁹`, so `e = k² < 9·10¹⁸`. The scan finds 2,830 pairs `(k²−1, k²)` and no `k²+1 ∈ A`, so
+  there is no triple of the form `(k²−1, k², k²+1)` or `(k², k²+1, k²+2)` below `9·10¹⁸`.
+  * Odd squares in A: none for `k < 10⁶`.
+  * `k² + 1 ∈ A` for `k < 3·10⁶`: only `871² + 1 = 758642`, with `k` odd.
+* `dens.c` samples `P(e ∈ A | e ≡ 0 mod 24)` near `X`:
+  * `4.4·10⁻³` at `10⁸`
+  * `6.6·10⁻⁴` at `10¹⁰`
+  * `8.3·10⁻⁵` at `10¹²`
+  * `1.5·10⁻⁵` at `10¹⁴`
+  * `1.0·10⁻⁶` at `10¹⁶`

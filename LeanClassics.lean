@@ -24,3 +24,4 @@ import LeanClassics.VanSchooten
 import LeanClassics.Wolstenholme
 import LeanClassics.RiemannSeries
 import LeanClassics.ErdosGallai
+import LeanClassics.FibTwoAdic
