@@ -1,5 +1,25 @@
 import Mathlib
 
+/-!
+# The Erdős–Gallai theorem
+
+A non-increasing sequence `d₀ ≥ ⋯ ≥ dₙ₋₁` of natural numbers is the degree sequence of a simple
+graph on `n` vertices iff `∑ dᵢ` is even and, for every `k ≤ n`,
+`∑_{i < k} dᵢ ≤ k (k - 1) + ∑_{i ≥ k} min dᵢ k` (`ErdosGallai.erdos_gallai`, and
+`ErdosGallai.erdos_gallai'` phrased with `SimpleGraph.degree`).
+
+* Necessity (`egCond_deg`) is double counting the edges leaving the first `k` vertices.
+* Sufficiency follows Tripathi, Venugopalan and West, *A short constructive proof of the
+  Erdős–Gallai characterization of graphic lists*, Discrete Math. 310 (2010). Start from the empty
+  graph and keep a *subrealization* (every degree at most `dᵢ`) whose first `r` vertices have their
+  exact degree. While vertex `r` is deficient, one of seven local edge swaps (`op0`, `op1a`, `op1b`,
+  `op3i`, `op3a`, `op3b`, `op4`) raises its degree without breaking the invariant; if none applies,
+  the first `r + 1` vertices form a clique that is saturated from outside, contradicting the
+  inequality at `k = r + 1` (`step`).
+
+Part of `lean-classics` by Rotem Ashkenazi, written with Claude under his direction.
+-/
+
 open Finset
 
 namespace ErdosGallai
@@ -300,8 +320,8 @@ variable (d) in
 /-- The Erdős–Gallai inequalities (0-indexed): for every `k ≤ n`,
 `∑_{i < k} dᵢ ≤ k (k - 1) + ∑_{i ≥ k} min dᵢ k`. -/
 def EGCond : Prop :=
-  ∀ k ≤ n, ∑ i : Fin n with (i : ℕ) < k, d i ≤
-    k * (k - 1) + ∑ i : Fin n with k ≤ (i : ℕ), min (d i) k
+  ∀ k ≤ n, ∑ i : Fin n with i.val < k, d i ≤
+    k * (k - 1) + ∑ i : Fin n with k ≤ i.val, min (d i) k
 
 theorem card_filter_val_lt {m : ℕ} (hm : m ≤ n) :
     (univ.filter (fun v : Fin n => (v : ℕ) < m)).card = m := by
@@ -363,7 +383,7 @@ theorem step (hd : Antitone d) (heven : Even (∑ v, d v)) (hEG : EGCond d)
       obtain ⟨k, hkr, hk⟩ : ∃ k, k ≠ r ∧ deg G k < d k := by
         by_contra! h
         have e3 : ∑ v ∈ univ.erase r, d v = ∑ v ∈ univ.erase r, deg G v :=
-          sum_congr rfl fun v hv => le_antisymm (hsub v) (h v (ne_of_mem_erase hv))
+          sum_congr rfl fun v hv => le_antisymm (h v (ne_of_mem_erase hv)) (hsub v)
         have he := even_sum_deg G
         rw [← add_sum_erase _ _ (mem_univ r)] at he heven
         rw [e3, ← h1, show deg G r + 1 + ∑ v ∈ univ.erase r, deg G v =
@@ -420,6 +440,7 @@ theorem step (hd : Antitone d) (heven : Even (∑ v, d v)) (hEG : EGCond d)
   set B := univ.filter (fun v : Fin n => r + 1 ≤ (v : ℕ)) with hBdef
   have hEG' := hEG (r + 1) (by have := r.isLt; omega)
   simp only [Nat.add_sub_cancel] at hEG'
+  change ∑ v ∈ A, d v ≤ (r + 1) * r + ∑ k ∈ B, min (d k) (r + 1) at hEG'
   have hclique : ∀ v ∈ A, (A.filter (G.Adj v)).card = r := by
     intro v hv
     have hvA : (v : ℕ) < r + 1 := (mem_filter.1 hv).2
@@ -528,5 +549,3 @@ theorem erdos_gallai' (d : Fin n → ℕ) (hd : Antitone d) :
     exact ⟨G, inferInstance, fun v => by rw [deg_eq_degree]; exact hG v⟩
 
 end ErdosGallai
-
-#print axioms ErdosGallai.erdos_gallai'

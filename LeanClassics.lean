@@ -23,3 +23,4 @@ import LeanClassics.VanAubel
 import LeanClassics.VanSchooten
 import LeanClassics.Wolstenholme
 import LeanClassics.RiemannSeries
+import LeanClassics.ErdosGallai

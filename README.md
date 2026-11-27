@@ -12,7 +12,7 @@ and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`
 | **Rédei's theorem** (1934) | Every finite tournament has a Hamiltonian path | `LeanClassics/Redei.lean` |
 | **Bondy's theorem** (1972) | `n` distinct subsets of an `n`-set stay distinct after deleting some element | `LeanClassics/BondySets.lean` |
 
-### Batch 2 (20 theorems)
+### Batch 2 (21 theorems)
 
 | Theorem | Main declaration(s) | File |
 |---|---|---|
@@ -36,6 +36,7 @@ and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`
 | Van Schooten's theorem | `VanSchooten.dist_eq_add` | `VanSchooten.lean` |
 | Lami's theorem | `Lami.norm_mul_sin` | `Lami.lean` |
 | Riemann series theorem | `RiemannSeries.exists_perm_tendsto` | `RiemannSeries.lean` |
+| Erdős–Gallai theorem | `ErdosGallai.erdos_gallai'` | `ErdosGallai.lean` |
 
 All files live in `LeanClassics/`.
 
@@ -46,7 +47,7 @@ lake build
 
 ## Part of a larger set
 
-Together with the projects below this is a set of 30 formalizations, all written with Claude (Anthropic) under my
+Together with the projects below this is a set of 31 formalizations, all written with Claude (Anthropic) under my
 direction:
 
 | # | Result | Repository | Linked from |
@@ -58,6 +59,6 @@ direction:
 | 5 | Gyárfás: `Pₜ`-free graphs are χ-bounded | [gyarfas-path-lean](https://github.com/rotem4997/gyarfas-path-lean) | formal-conjectures PR #8433 |
 | 6 | Brooks' theorem, `χ(G) ≤ Δ(G)` | [brooks-lean](https://github.com/rotem4997/brooks-lean) | Mathlib 1000+ theorems PR #46631 |
 | 7–10 | Mycielski, Proth, Rédei, Bondy | this repository | Mathlib 1000+ theorems PR #46631 |
-| 11–30 | Batch 2 above | this repository | — |
+| 11–31 | Batch 2 above | this repository | — |
 
 — Rotem Ashkenazi

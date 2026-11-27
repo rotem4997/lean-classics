@@ -23,3 +23,4 @@
 - 16:55 Van Schooten (via Mathlib's Ptolemy) + Lami (Gram determinants) proved. Total 29.
 - 17:04 Batch 2 integrated (one file per theorem), lake --wfail build clean, pushed to lean-classics. Starting Ore.
 - 17:12 Ore skipped (open Mathlib PR #34481 by Shao Yu), Sophie Germain skipped (open Mathlib PR #38035), de Bruijn–Erdős skipped (already Mathlib HasLines.card_le). RIEMANN SERIES THEOREM proved (~330 lines, greedy rearrangement via Nat.nth). Total 30.
+- 17:25 ERDŐS–GALLAI THEOREM proved (551 lines; TVW subrealizations, 7 edge-swap ops + counting). Total 31.
