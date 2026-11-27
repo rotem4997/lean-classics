@@ -152,3 +152,33 @@ in this family is part of a triple.
 
 The 227 pairs with `5 ∣ k` are the only square pairs that could extend to a triple. None does:
 33 of them have `k² + 1` prime, and the rest fail the test directly.
+
+### The 227 pairs with `5 | k`
+
+None of the 227 has `k²+1 ∈ A`. They fail for three reasons (`sub5.py`):
+
+* **33:** `k²+1` is prime, and primes are not in A.
+* **96:** `k²+1` has a prime factor `p` with `π(p) | k²`. Then `F_{k²+3} ≡ F_3 = 2 (mod p)`, so
+  `k²+1 ∉ A`.
+* **98:** no pattern. The residues `F_{k²+3} mod p` look random.
+
+So no hidden obstruction blocks this subfamily. Its members simply fail with high probability.
+
+## Why (even, odd) pairs are rare: the period mechanism
+
+**Observation.** If `π(p) | e`, then `F_{e+1} ≡ F_1 = 1` and `F_{e+3} ≡ F_3 = 2 (mod p)`.
+
+So a prime `p` whose Pisano period divides `e` has opposite effects on the two odd neighbours of `e`:
+
+* If `p | e−1`, then `p` satisfies the `A`-condition for `e−1`.
+* If `p | e+1` and `p ≥ 3`, then `p` rules out `e+1 ∈ A`.
+
+An even `e ∈ A` is typically "period-closed", meaning `π(e) | e`, which is Theorem 1.22. Such an `e`
+is highly divisible, so many small primes have `π(p) | e`. This makes `e−1 ∈ A` easier and
+`e+1 ∈ A` harder. It explains why every pair in the smooth and square scans is (odd, even).
+
+**Measured** with `repel.py`, using primes `7 ≤ p < 2000`: for 4,468 elements `e ∈ A`, `e ≡ 0 (mod 24)`,
+`e ∈ [10⁹, 1.06·10⁹]`, the number `e+1` has a blocking prime (`p | e+1`, `π(p) | e`) in **36%** of
+cases. For random `e ≡ 0 (mod 24)` of the same size the rate is **20%**.
+
+Triples need exactly the disfavoured (even, odd) pair, so this mechanism works against them.
