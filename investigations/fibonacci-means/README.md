@@ -6,8 +6,19 @@ Rotem Ashkenazi, written with Claude. Here `A = {n ≥ 2 : n | F_1 + ⋯ + F_n} 
 ## Question 1.20 (Luca–Marques) and 1.21: three consecutive elements of A
 
 `tri.c` tests every `n ≤ 10^10` with `n ≡ 0, 13, 23 (mod 24)`. By the paper's Theorem 1.24, the
-first element of any triple satisfies this. **No triple exists below 3·10^10.** Pairs `n, n+1 ∈ A` do
+first element of any triple satisfies this. **No triple exists below 3·10^10.** A second search (`oddc.c`, below) raises this to **5·10^10**. Pairs `n, n+1 ∈ A` do
 occur.
+
+## New: a 2-adic restriction, and triples up to 5·10^10
+
+See [`two-adic-lemma.md`](two-adic-lemma.md). Let `n ∈ A` with `n ≡ 1, 3 (mod 8)` or `n ≡ 2 (mod 4)`.
+Then every odd prime `p | n` has `ν₂(z(p)) ≤ 1`, where `z(p)` is the rank of apparition. In
+particular, no prime `≡ 3, 7 (mod 20)` divides `n`.
+
+The proof factors `F_{n+2} − 1` as `F_a L_b`. For a triple, Theorem 1.24's pair `e, e+1 ∈ A` then has
+one member avoiding a set of primes of density 1/3. An exhaustive scan of the odd `e+1 < 5·10^10`
+finds no such pair, so there is no triple below `5·10^10`. Smooth-number scans up to `10^16` find
+704 consecutive pairs, all of the form (odd, even).
 
 ## Conjecture 1.28: no odd m ≥ 5 has F_m ∈ A
 

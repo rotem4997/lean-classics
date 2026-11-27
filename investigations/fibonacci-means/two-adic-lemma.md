@@ -1,0 +1,109 @@
+# A 2-adic restriction on the prime factors of elements of A
+
+Rotem Ashkenazi, written with Claude. Context: Mandal & Mohan, *Integral Means of Fibonacci
+Numbers* (arXiv:2611.32519), Question 1.20 (Luca–Marques): are there `n` with `n, n+1, n+2 ∈ A`,
+where `A = {n ≥ 2 : n | F_{n+2} − 1}`?
+
+Notation: `z(p)` is the rank of apparition (least `k ≥ 1` with `p | F_k`), and `ν₂` is the 2-adic
+valuation.
+
+## Lemma 1 (standard facts)
+
+For an odd prime `p`:
+
+1. `p | F_k` ⟺ `z(p) | k`.
+2. If `p | L_m`, then `ν₂(z(p)) = ν₂(m) + 1`.
+   Proof: `F_{2m} = F_m L_m`, so `p | F_{2m}`. Also `gcd(F_m, L_m) | 2`, so `p ∤ F_m`. Hence
+   `z(p) | 2m` and `z(p) ∤ m`.
+
+## Lemma 2 (identities; checked for k < 95 in `verify_lemma.py`)
+
+```
+F_{4k+1} − 1 = F_{2k}   L_{2k+1}
+F_{4k+3} − 1 = F_{2k+2} L_{2k+1}
+F_{4k}   − 1 = F_{2k+1} L_{2k−1}
+```
+
+## Proposition (2-adic restriction)
+
+Let `n ∈ A`. Suppose `n ≡ 1 (mod 8)`, or `n ≡ 3 (mod 8)`, or `n ≡ 2 (mod 4)`. Then every odd
+prime `p | n` has `ν₂(z(p)) ≤ 1`.
+
+**Proof.** In each case, write `F_{n+2} − 1 = F_a L_b` using Lemma 2. One checks that `a ≡ 2 (mod 4)`
+or `a` is odd, and that `b` is odd:
+
+| case | `n + 2` | `a` | `b` |
+|---|---|---|---|
+| `n ≡ 1 (mod 8)` | `4k+3` | `(n+3)/2 ≡ 2 (mod 4)` | `(n+1)/2`, odd |
+| `n ≡ 3 (mod 8)` | `4k+1` | `(n+1)/2 ≡ 2 (mod 4)` | `(n+3)/2`, odd |
+| `n = 2m`, `m` odd | `4k` | `m + 2`, odd | `m`, odd |
+
+Now let `p` be an odd prime with `p | n`. Since `p | F_{n+2} − 1 = F_a L_b`, there are two cases.
+
+* If `p | F_a`, then `z(p) | a`, so `ν₂(z(p)) ≤ ν₂(a) ≤ 1`.
+* If `p | L_b`, then by Lemma 1, `ν₂(z(p)) = ν₂(b) + 1 = 1`. ∎
+
+## Which primes are excluded (Lemma 3)
+
+Let `p ≠ 2, 5` and `α = (1+√5)/2`, `β = (1−√5)/2`. Then `p | F_m` ⟺ `(α/β)^m = 1`, and
+`α/β = −α²`. If `(5/p) = −1`, Frobenius gives `α^p = β`, so `α^{p+1} = αβ = −1`. Hence:
+
+```
+(−α²)^{(p+1)/2} = (−1)^{(p+1)/2} · (−1)
+```
+
+* For `p ≡ 3 (mod 4)` this equals `−1`. So `z(p) ∤ (p+1)/2`, while `z(p) | p+1`. Therefore
+  `ν₂(z(p)) = ν₂(p+1) ≥ 2`.
+* For `p ≡ 1 (mod 4)` this equals `1`. So `z(p) | (p+1)/2`, which is odd, and `z(p)` is odd.
+
+For `(5/p) = 1` and `p ≡ 3 (mod 4)`, we have `z(p) | p − 1` with `ν₂(p−1) = 1`.
+
+So **every prime `p ≡ 3 or 7 (mod 20)` has `4 | z(p)`.** The same holds for `3` (`z = 4`) and `7`
+(`z = 8`), and for some primes `≡ 1, 9 (mod 20)`, such as `41` (`z = 20`). Empirically, the primes
+below `2·10⁶` split evenly: `ν₂(z(p)) = 0`, `1`, `≥ 2` each occur with density 0.333.
+
+**Corollary.** An `n ∈ A` in the classes of the Proposition has no prime factor `p ≡ 3, 7 (mod 20)`,
+and `3 ∤ n`, `7 ∤ n`. This recovers the part of Theorem 1.23(2) that says an odd element
+divisible by 3 is `≡ 5, 7 (mod 8)`. It also matches the data: of the 453 odd elements of A below
+`10⁷`, only 9 are `≡ 1 (mod 8)` and 48 are `≡ 3 (mod 8)`, against 243 that are `≡ 5` and 153 that are `≡ 7`.
+
+## Consequence for triples (refines Theorem 1.24)
+
+By Theorem 1.24, a triple forces a pair `e, e+1 ∈ A` with `e` even and `e ≡ 0` or `14 (mod 24)`.
+
+* If `e ≡ 0 (mod 24)`, then `e+1 ≡ 1 (mod 8)`. So every prime factor `p` of `e+1` has
+  `ν₂(z(p)) ≤ 1`.
+* If `e ≡ 14 (mod 24)`, then `e ≡ 2 (mod 4)`. So every odd prime factor `p` of `e` has
+  `ν₂(z(p)) ≤ 1`.
+
+In both cases, one member of the pair avoids a set of primes of density 1/3. This includes every
+prime `≡ 3, 7 (mod 20)`.
+
+This is a restriction, not a proof of non-existence. Elements of A of both restricted shapes exist:
+
+* `30049 = 151·199` and `1842049 = 11·151·1109` are `≡ 1 (mod 24)`.
+* `10805846 = 2·17·89·3571` is `≡ 14 (mod 24)`.
+
+Both values `ν₂(z(p)) = 0` and `1` occur. For example, `5392306777 = 11·13·29·37·113·311 ∈ A`
+is `≡ 1 (mod 24)` and contains `13`, which has `z(13) = 7`. Every one of the 16 odd elements `≡ 1 (mod 24)`
+below `5·10¹⁰` satisfies the Proposition.
+
+The Proposition is not in Mandal–Mohan. We have not checked whether it appears in earlier literature.
+
+## Computations (this round)
+
+* `eo.c` checks all even `e ≤ 10⁷` for `e, e+1 ∈ A`. Result: none.
+* `cls.c` lists the even elements `≡ 14 (mod 24)` up to `10⁹`. There are six. None has a neighbour in A.
+* `oddc.c` scans every odd `n < 5·10¹⁰` with `n ≡ 1` or `15 (mod 24)` (that is, `n = e+1` for
+  `e ≡ 0, 14`) and tests `n − 1 ∈ A`.
+  * It finds 16 odd elements `≡ 1` and 635 odd elements `≡ 15`.
+  * **None has `n − 1 ∈ A`.**
+  * Since Theorem 1.24 requires such a pair, **there is no triple with `n ≤ 5·10¹⁰`**. This
+    extends the earlier `3·10¹⁰`.
+* `smooth.c` takes `e = 24·s` with `s` B-smooth, and tests `e−1, e, e+1, e+2`.
+  * `B = 100`, `e ≤ 10¹⁶`: 7.3·10⁸ values of `e` tested, 704 consecutive pairs found.
+  * `B = 400`, `e ≤ 10¹³`: 485 pairs.
+  * Every pair is of the form (odd, even). There are 0 (even, odd) pairs and no triple. The
+    dominant family is `(k²−1, k²)` with `k ± 1` twin primes. It cannot extend to
+    `k² + 1 ∈ A`, because `k ≡ ±2 (mod 5)` forces `5 | k²+1`, and odd elements of A are not
+    divisible by 5 (Theorem 1.23).
