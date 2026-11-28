@@ -138,3 +138,49 @@ much tighter than φ(t) ≤ θ + Φ.
    largest-penalty prime in the rough-part dynamic program.
 2. If half-spaces still win in the limit, the EP constant 2/√e is improvable. That would
    be a new lower-bound theorem and a real step toward the constant in the prize formula.
+
+## 9. Do half-spaces win as n → ∞? No (`asym4.py`)
+
+The superset of N(S) is now represented exactly: t = q·t′, where q is the largest prime of
+t in (a, M] and t′ has no prime in (q, M]. Each target is counted once. An earlier version
+dropped the rough primes above M from t′; that bug produced fake gains and is fixed. In
+this model, half-spaces give the same as plain smooth sets:
+
+- log n = 60: 1.0299 vs 1.0279;
+- log n = 18.4: no gain.
+
+The exact gain at 10⁸ (2.558 vs 2.479) is therefore a small-n arithmetic effect. At these
+sizes t often lacks a divisor in the narrow range needed. Asymptotically, very smooth t
+have divisors that are dense on a log scale, so the effect disappears.
+
+## 10. The counting bound converges to 2/√e, slowly and from above (`plainlim.py`)
+
+Plain smooth sets, saddle-point model, with the optimum over (a, T):
+
+| log n | 18.4 | 27.6 | 100 | 10³ | 10⁴ | 10⁵ |
+|---|---|---|---|---|---|---|
+| λ_count / λ₀ | 1.011 | 1.059 | 1.163 | 1.253 | 1.290 | 1.302 |
+
+Expanding α(x, y) = c′/log y with c′ = c/(1 + c/2) shows the limit is exactly
+2/√e = 1.2131, approached with corrections of relative size about log ℓ/ℓ. These
+corrections are still about +7% at log n = 10⁵. **The EP lower bound is asymptotically the
+plain smooth counting bound. Finite-n data cannot pin down the constant**, because the
+corrections are of size log log log n / log log n.
+
+## 11. Working conjecture for the prize
+
+  **f(n) ~ (2/√e) · n · √(log n / log log n).**
+
+The extremal Hall violators are asymptotically the full sets of y-smooth numbers, with
+y ≈ 4 log n/log log n. Everything found so far is consistent with this. The ~11% excess of
+f over the counting bound at n ≤ 10⁸ fits the same slowly decaying corrections.
+
+To prove it, one needs the matching upper bound
+f(n) ≤ (2/√e + o(1)) · n√(log n/log log n). By `REDUCTION.md` it suffices to show that
+**in every very-smooth instance, Hall's condition holds once the plain smooth sets satisfy
+it**: an extremality, or compression, statement. Plan:
+
+- (i) a compression argument showing that Hall-tight sets can be taken to be down-sets in
+  the divisor order (closed under "replace a prime by a smaller one");
+- (ii) for down-sets, prove the expansion |N(S)| ≥ |S| from the saddle-point counts, using
+  log-concavity of smooth-number counts in the exponent lattice.
