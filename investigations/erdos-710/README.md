@@ -73,3 +73,30 @@ smooth numbers in `(n/t, n]`, not all of them, which explains the gap.
 `1 + o(1)`, the asymptotic of `f(n)` reduces to an optimization over de Bruijn–Hildebrand smooth-number
 counts `Ψ(x, y)`. Ford's results on integers with a divisor in an interval are another candidate
 tool. This is a research direction, not a result.
+
+### Comparison with Erdős–Pomerance Lemma 1, and a conjecture
+
+The smooth Hall model is a sharpened, finite-`n` form of Erdős–Pomerance's Lemma 1. Their Lemma 1
+compares `I = (nk/y, n] ∩ Ψ(y)` with `J = (n, nk] ∩ Ψ(y)`. The model counts `N(S)` exactly instead of
+all smooth integers in the window. Their Theorem 2, `f(n) ≥ (2/√e + o(1)) n √(log n/log log n)`, comes
+from this mechanism through de Bruijn's asymptotics.
+
+The model, with `t ≤ 16` and `y ≤ 61`, compared with `f(n)`:
+
+| n | model | f(n) | ratio |
+|---|---|---|---|
+| 10³ | 1696 | 1817 | 0.933 |
+| 10⁴ | 19401 | 20626 | 0.941 |
+| 10⁵ | 213876 | 226701 | 0.943 |
+| 10⁶ | 2315001 | 2450305 | 0.945 |
+| 3·10⁶ | 7160151 | 7570501 | 0.946 |
+
+The ratio rises slowly. At every scale tested, the best Hall violator lives inside the smooth numbers
+(`y = 23`, `t = 9` for `n ≥ 10⁵`).
+
+**Heuristic conjecture.** The smooth-number obstruction is asymptotically the whole story. That would
+mean `f(n) ~ (2/√e) · n · √(log n / log log n)`, the Erdős–Pomerance lower bound, provided their
+Lemma-1 analysis is asymptotically optimal. The data cannot confirm this: the normalized values are
+1.01 to 1.07 against `2/√e ≈ 1.21`, and convergence in `log log n` is very slow. Proving it needs an
+upper bound showing that every Hall violator is essentially smooth. The erdosproblems forum has an
+earlier AI-assisted attempt along those lines, with disputed claims.

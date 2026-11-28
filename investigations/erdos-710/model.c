@@ -4,10 +4,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-int main(int c,char**v){ int n=atoi(v[1]); int Lmax=atoi(v[2]); int T=atoi(v[3]);
+int main(int c,char**v){ int n=atoi(v[1]); int Lmax=atoi(v[2]); int T=atoi(v[3]); int PMAX=c>4?atoi(v[4]):400;
   int M=n+Lmax+1; int *P=calloc(M+1,sizeof(int)); // largest prime factor
   for(int i=2;i<=M;i++) if(!P[i]) for(int j=i;j<=M;j+=i) P[j]=i;
-  int primes[200],np=0; for(int p=2;p<=400 && np<200;p++) if(P[p]==p) primes[np++]=p;
+  int primes[200],np=0; for(int p=2;p<=PMAX && np<200;p++) if(P[p]==p) primes[np++]=p;
   char *hit=malloc(Lmax+2); int bestL=-1,by=0,bt=0;
   for(int yi=0;yi<np;yi++){ int y=primes[yi];
     for(int t=2;t<=T;t++){ int lo=n/t+1; int A=0; for(int k=lo;k<=n;k++) if(P[k]<=y || k==1) A++;
