@@ -100,3 +100,45 @@ Lemma-1 analysis is asymptotically optimal. The data cannot confirm this: the no
 1.01 to 1.07 against `2/√e ≈ 1.21`, and convergence in `log log n` is very slow. Proving it needs an
 upper bound showing that every Hall violator is essentially smooth. The erdosproblems forum has an
 earlier AI-assisted attempt along those lines, with disputed claims.
+
+## The smooth `k` alone determine `f(n)`
+
+`hk710r.c` matches only the `y`-smooth `k` (mode 2) or only the non-smooth `k` (mode 1).
+
+* **Smooth `k` alone need the full window.**
+  * `n = 10³`: exact for `y ≥ 13`.
+  * `n = 10⁴`: exact for `y ≥ 23`; `y = 13` gives 20001 < 20626.
+  * `n = 10⁵`: exact for `y ≥ 31`; `y = 23` gives 226026 < 226701.
+  * `n = 10⁶`: exact for `y ≥ 31`; `y = 23` gives 2425995.
+  * `n = 3·10⁶`: exact for `y ≥ 37`; `y = 31` gives 7564401.
+  * The threshold `y*(n)` is about `2.5 log n`.
+* **The non-smooth `k` alone fit into a much shorter window.** At `n = 10⁵` they need `1.85n` to
+  `1.95n` (for `y = 97` down to `y = 23`), against `f = 2.267n`.
+
+**Structural conjecture.** For `y ≥ C log n`, `f(n)` equals the window needed for the `y`-smooth
+`k ∈ (n/T, n]` alone. In words, the non-smooth `k` never constrain anything. A proof would be the
+structural half of an asymptotic formula: it would reduce `f(n)` to a matching problem on
+`Ψ(n, C log n)` smooth numbers.
+
+This also answers option 1 (closing the 5% gap of the one-parameter model). The full Hall analysis of
+the smooth `k` gives exactly `f(n)`. The gap came only from using a single `(y, t)` cut-off set as the
+violator.
+
+## Rigorous lower bounds far beyond the exact range
+
+Restricting the left side to `y`-smooth `k ∈ (n/T, n]` can only shrink the required window, so
+`f(n) ≥ f_{y,T}(n)` rigorously. With `T = 32`, `smooth710.cpp` reproduces every exact value we
+computed for `n ≤ 3·10⁶`, using `y = 31` for `n ≤ 10⁶` and `y = 37` for `n = 3·10⁶`.
+
+| n | lower bound for f(n) | f/n | f / (n √log n) | f / (n √(log n / log log n)) |
+|---|---|---|---|---|
+| 10⁶ | 2450305 (exact) | 2.4503 | 0.6592 | 1.0682 |
+| 3·10⁶ | 7570501 (exact) | 2.5235 | 0.6534 | 1.0742 |
+| 10⁷ | **26110551** | 2.6111 | 0.6504 | 1.0844 |
+| 10⁸ | **276630465** | 2.7663 | 0.6445 | 1.1002 |
+| 10⁹ | **2916887976** (y = 61) | 2.9169 | 0.6408 | 1.1155 |
+
+For `n = 10⁷` and `n = 10⁸` the bound does not change between `y = 61` and `y = 97`, so it is very
+likely exact. The normalized value rises steadily toward the Erdős–Pomerance lower constant
+`2/√e ≈ 1.213`, while the ratio to `n √log n` keeps falling. Both trends fit
+**`f(n) ~ (2/√e) n √(log n / log log n)`**.
