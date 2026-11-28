@@ -55,3 +55,54 @@ No upper-bound proof of the new order yet. What is established:
 - naive density arguments are provably useless there (§1);
 - the most promising mechanism found is the append-a-prime injection plus recursive
   handling of the leftover.
+
+## 4. Recursion on the leftover (`rec.cpp`): negative
+
+Running "append a prime" first, then giving the leftover any prime multiplier, then any
+multiplier at all (greedy), fails badly. Even λ = 30 does not place everything at
+n = 10⁶. Greedy orderings are the wrong tool. Whatever proof exists has to be global, via
+Hall's condition or LP duality.
+
+## 5. What the true Hall violator looks like (`violator_profile.cpp`, n = 10⁸)
+
+Setting: 37-smooth k in (n/16, n], λ = 2.74, which is just below the threshold 2.758.
+
+- **Deficiency and size.** The deficiency is 344. The violator Z has 58,746 elements, about
+  57% of the 37-smooth numbers in (n/10, n]. Nothing in Z lies beyond w = n/k ≈ 10.
+- **Membership does not depend on w** for w < 8.
+- **Membership is graded by the number of prime factors > 13** (with multiplicity):
+
+| prime factors > 13 | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| share in Z | 97% | 92% | 78% | 46% | 13% | 1% |
+
+- **Sharp families do worse** (`fam.cpp`, exact |N(S)| < |S|). All 37-smooth numbers give
+  λ = 2.479. Two-tier families ("13-smooth × at most j primes in (13, y₂]") give 2.19–2.45.
+  The true threshold is 2.766. The extremal set is **fuzzy**: a soft cutoff in "how many
+  medium primes", not a product-type set. This is where the 11% gap above the counting
+  bound comes from.
+
+**Consequences:**
+1. The EP constant 2/√e (sharp smooth sets) is probably **not** the true constant.
+2. The asymptotic is probably the value of a **continuum linear program**: fractional
+   matchings (upper bounds) against weighted Hall violators, i.e. the LP dual (lower
+   bounds), on the exponent lattice of very smooth numbers.
+
+## 6. Plan: the continuum LP
+
+Very smooth numbers with y ≍ log n behave like lattice points of a simplex. Model sources
+and targets by density functions of (height log k, profile of prime exponents), and
+multipliers as translations.
+
+- Primal: flow densities with load ≤ 1, giving an upper bound on f.
+- Dual: weight functions, giving a lower bound on f.
+
+If the two continuum values agree, and both can be transferred back to integers (the
+lattice-point error terms are controlled because the instances are tiny,
+Ψ = n^{o(1)}), then that common value **is** the asymptotic constant. Building it:
+
+- (a) compute the exact LP optimum on smooth instances for n = 10⁸, 10¹⁰, 10¹², and check
+  that it reproduces f(n) (it must);
+- (b) read off the optimal dual weights and fit their shape;
+- (c) guess the continuum dual, prove it is feasible in the limit, giving the lower bound;
+- (d) build a matching primal, giving the upper bound.
