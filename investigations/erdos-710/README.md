@@ -334,3 +334,30 @@ Pushing it down to medium `p` fails. Elements of other classes can divide multip
 targets are routed by `P⁺(t)`, and Hall's theorem gives no such routing for free. The statement
 "every minimal violator is `O(log n)`-smooth" is equivalent in strength to the Erdős–Pomerance upper
 bound question. We did not find a way through.
+
+## Upper-bound route via explicit fractional matchings (in progress)
+
+Bipartite matching is integral, so an upper bound `f(n) ≤ L + 1` only needs a fractional matching.
+Each `k` spreads weight 1 over its multiples in the window, and every target `t` receives at most
+1. This avoids Hall violators entirely.
+
+* **Optimal shape** (`mwu710.cpp`, Sinkhorn scaling with caps `W(t) ≤ 1`, at `n = 10⁵`): at
+  `L = 1.2 f` it converges to max load 1.000. At `L = f − 1` it reaches 1.017 after 400 iterations
+  and is still slowly converging. In the solution, **89% of targets sit at the cap `W = 1`**, and
+  only targets rich in small prime factors are down-weighted. Mean `W` is 0.34 for 31-smooth `t`,
+  0.75 for `P⁺(t) ≤ 100`, 0.94 for `P⁺ ≤ 1000` and 1.0 for `P⁺(t) > n`.
+* **One-shot formulas** (`frac710.cpp`) lose too much:
+
+| weight scheme | L needed / f at n = 10⁴ | 10⁵ | 10⁶ |
+|---|---|---|---|
+| uniform | | 10.4 | |
+| `τ_n(t)^{-2}` | 2.34 | 2.69 | 3.16 |
+| `min(1, c/H(t))` with `H(t) = Σ_{d∣t} 1/m_d` | | 3.46 | |
+
+  The `τ^{-2}` ratio grows by about 1.17 per decade. That is faster than `√(log log n)`, so this
+  scheme does not give the correct order.
+
+**Next step.** Find a weight depending on the smooth part of `t` that tracks the Sinkhorn solution,
+with a ratio to `f` that stays bounded as `n` grows. Then prove its loads are at most 1 using
+Rankin-type estimates. A bounded ratio would give the correct-order upper bound
+`f(n) ≪ n√(log n / log log n)`, which would be new.
