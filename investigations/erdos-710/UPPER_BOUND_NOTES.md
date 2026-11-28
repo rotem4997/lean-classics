@@ -1,6 +1,8 @@
 # Erdős 710: upper-bound constant (session of 28 Nov 2026)
 
-**Status: a proof outline, not a proof.** There is a concrete construction whose load analysis
+**Update:** see `CONDITIONAL_PROOF.md`. It proves f(n) ≤ (1.6417+o(1)) n√log n assuming Hardy–Littlewood, using the deterministic chain. §4 below turned out harder than expected: the exact chain needs prime-gap statistics, and random spreading runs into contention. Both are explained there.
+
+**Original status: a proof outline, not a proof.** There is a concrete construction whose load analysis
 gives f(n) ≤ (≈1.25 + o(1)) n√log n, compared with Erdős–Pomerance's 1.7398. It still has
 two real gaps (§4). Greedy itself was **not** analysed: an explicit scheme is much easier to
 prove things about, and any scheme with a better constant achieves the actual goal.

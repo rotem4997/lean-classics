@@ -15,6 +15,12 @@ See `UPPER_BOUND_NOTES.md`.
 - Two gaps remain: prime-gap regularity (fix: P⁺-indexed spreading plus Huxley), and
   re-routing collisions. Greedy itself was not analysed.
 
+- Later the same day: `CONDITIONAL_PROOF.md` gives c₁ = 1.6417 < 1.7398, conditional on
+  Hardy–Littlewood via Gallagher's Poisson theorem. The deterministic chain has no collisions.
+  Open: an unconditional version (random spreading would give about 1.25, blocked by
+  contention at special k), and an analytic proof that the full block is the worst case
+  (currently a grid check).
+
 ## Established (all in this folder, all pushed)
 - Exact values: f(10⁵)=226701, f(10⁶)=2450305, f(3·10⁶)=7570501, f(10⁷)=26110551, f(10⁸)=276630465.
   - Up to 3·10⁶: `hk710.c`.
