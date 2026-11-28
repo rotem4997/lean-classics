@@ -177,3 +177,7 @@ original problem at scale `n/p`, restricted to `P⁺(r) ≤ p`, with the same re
 way and form the irreducible core. Turning this into a proof requires controlling targets shared
 between different groups (those divisible by two primes `> y`) and with the smooth part. Those overlaps
 are not negligible: their density is about `log log n − log log y`.
+
+**Stability at 10⁹.** With y = 97 (2,443,359 smooth k), the bound is again `f(10⁹) ≥ 2916887976`, the
+same value as with y = 61. This is the same stability pattern seen at 10⁷ and 10⁸, so this value is very
+likely exact. It is still a rigorous lower bound, not a proof of equality.
