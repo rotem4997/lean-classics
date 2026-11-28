@@ -253,3 +253,36 @@ f(N)/N ≤ 2.3 for those N.
   `f(10⁸)` to one matching on 40M smooth indices plus 5.8M tiny instances, which is how we got
   the exact values. The exact values `f(10⁶), f(3·10⁶), f(10⁷), f(10⁸)` are the citable
   contribution.
+
+## Routing targets by largest prime factor removes the overlap problem (28 Nov 2026, evening)
+
+`sep710.cpp` uses a stricter separation. An index `k` with `P⁺(k) = p > w` may only use targets `t`
+with `P⁺(t) = p`. The `w`-smooth `k` may only use `w`-smooth targets. Different classes then have
+disjoint targets by construction, so feasibility of every class proves `f(n) ≤ L + 1`. This is the
+same argument as Lemma 1, with targets routed by `P⁺(t)` instead of by "has a prime factor > z".
+
+The smallest threshold `w` at which this separation still certifies the exact `f(n)`:
+
+| n | w_sep | √(n+L) | w_sep / log n |
+|---|---|---|---|
+| 10⁴ | 79 | 175 | 8.6 |
+| 10⁵ | 101 | 571 | 8.8 |
+| 10⁶ | 113 | 1857 | 8.2 |
+
+Spot checks above `w_sep` all certify, so the threshold behaves monotonically. Below it, only the
+smooth core (class 0) fails. **Every prime class `p > w` succeeds on its own, including medium
+primes far below `√n`.**
+
+**What this changes.** The "medium-prime overlap" gap (item 1) is not a real obstruction in the
+data. Routing each target to its largest prime factor avoids it, all the way down to `w ≈ 8.5 log n`.
+The problem therefore splits into independent single-class problems:
+
+* **Core:** match the `w`-smooth `k ≤ n` into the `w`-smooth targets, with `w ≍ log n`. This is
+  exactly the Erdős–Pomerance obstruction regime.
+* **Class p:** match `r ≤ n/p` with `P⁺(r) ≤ p` into `m ∈ (n/p, (n+L)/p]` with `P⁺(m) ≤ p`. This is
+  a smooth-restricted copy of the problem at scale `n/p`.
+
+**A sharper conjecture, still unproved.** For some constant `C`, `f(n)` equals the window required
+by the `C log n`-smooth core alone. In addition, every class `p > C log n` has slack. Each class is a
+single Hall problem among smooth numbers, so it is the kind of statement that Ψ(x, y) counting can
+attack. That is a much better place to try a proof than the overlapping formulation.
