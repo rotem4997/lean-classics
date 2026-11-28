@@ -35,6 +35,14 @@ Sophie Germain prime.
 
 ## Verification
 
+The Lean certificate is `LeanClassics/SophieGermainCounterexample.lean`, theorem
+`SophieGermainCounterexample.counterexample`. It depends only on the axioms `propext`,
+`Classical.choice` and `Quot.sound`, and uses no `native_decide`. It proves: `p` is prime, via a Lucas
+certificate with witness 17; `p ∣ F_258`; `π(2837) = 5676`, as a minimal period; `2q + 1` is not
+prime; and `2837 ∣ φ(F_m)` whenever `5676 ∣ m`.
+
+A Python check gives the same results:
+
 * `p` and `q` are prime. sympy's `isprime` is deterministic below `2⁶⁴`.
 * `F_258 ≡ 0 (mod p)`, and no proper divisor `d` of `p − 1` has `F_d ≡ 0`, so `z(p) = 258`.
 * `π(2837) = 5676` was found by direct iteration.

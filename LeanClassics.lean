@@ -28,3 +28,4 @@ import LeanClassics.FibTwoAdic
 import LeanClassics.FibHarmonic
 import LeanClassics.FibCubes
 import LeanClassics.FibApparition
+import LeanClassics.SophieGermainCounterexample
