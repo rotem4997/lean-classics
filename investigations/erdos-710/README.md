@@ -225,9 +225,31 @@ f(N)/N ≤ 2.3 for those N.
 
 1. *Medium primes, y < p ≤ √(n+L).* A target can be divisible by two such primes, so the groups
    overlap. This is where the conjectured `O(log n)`-smooth law lives.
-2. *Uniformity in the shift.* Part p starts at `n/p`, not at `N`. An induction needs
-   `F(N) := max over starts x ≥ N` of the required window, together with
-   `F(N)/N ≤ (L/n)` for `N < √(n+L)`. The known Erdős–Pomerance upper bound `O(N√log N)` is too
-   weak by a `√log log` factor to close this unconditionally.
+2. *Scale comparison (correction: there is no shift problem).* Since `N = ⌊n/p⌋ ≤ n/p < N+1`, the
+   integers `m > n/p` are exactly the integers `m > N`. So Part p is literally the original problem
+   at `N` with window `ℓ_p = ⌊(n+L)/p⌋ − N`, and it is feasible iff `f(N) ≤ ℓ_p + 1`. An induction
+   therefore only needs `f(N)/N ≲ f(n)/n` for `N < √(n+L)`. The worst-case-shift function
+   `F(N) = max_m f(N,m)` is *not* needed, which is fortunate: it is far larger, at least
+   `(1/e − o(1)) N log N` (Kominers, arXiv:2607.10431). The known bounds on `f` miss the needed
+   comparison by a `√(log log)` factor.
 3. *Tiny k.* We need a general argument that the `k < z` can always avoid targets with a prime
    factor `> z`.
+
+
+## Literature check (28 Nov 2026) and how much this lemma is worth
+
+* **Erdős 710 itself:** no progress since Erdős–Pomerance (1980). The bounds are still
+  `(2/√e + o(1)) n√(log n/log log n) ≤ f(n) ≤ (1.7398… + o(1)) n√(log n)`, and erdosproblems.com lists
+  no partial results.
+* **The neighbouring problem 711 (worst start `m`)** was active in 2026. Van Doorn (Integers 26,
+  2026, #A7) proved `max_m f(n,m) − f(n,n) > 0.36 n log n/log log n` using a scaling lemma
+  `kn + f(kn,kn) ≤ k²n + f(n,k²n)`, close in spirit to our self-similarity. Kominers
+  (arXiv:2607.10431) improved this to `F(n) ≥ (1/e − o(1)) n log n`. Chen–Korsky
+  (arXiv:2607.26450) proved `F(n) ≤ n^{4/3+o(1)}`.
+* **Honest weight of the decomposition lemma.** It is elementary: a few lines on paper, and
+  scaling arguments of this type are standard (van Doorn; Erdős–Pomerance's upper bound already
+  works with prime cofactors). It is **not** a new theorem worth announcing on its own, and it
+  does not belong in Mathlib. Its value is as a *certified computational tool*: it reduces
+  `f(10⁸)` to one matching on 40M smooth indices plus 5.8M tiny instances, which is how we got
+  the exact values. The exact values `f(10⁶), f(3·10⁶), f(10⁷), f(10⁸)` are the citable
+  contribution.
