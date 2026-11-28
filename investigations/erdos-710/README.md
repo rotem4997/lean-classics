@@ -312,3 +312,25 @@ and (M) is about as deep as the original question. The asymptotic formula would 
 the asymptotics of the core matching problem alone. Its lower bound is Erdős–Pomerance. Its upper
 bound, meaning "no Hall obstruction inside the core other than the counting one", is where the
 remaining difficulty sits.
+
+### The actual Hall violator (`hk710v.c V n L`)
+
+At `n = 10⁵`, `L = f − 2 = 226699`, the maximum matching misses one index (deficiency 1). The
+alternating-BFS violator `S` has `|S| = 2861` and `|N(S)| = 2860`.
+
+* **Every element of `S` is 31-smooth.**
+* `min S = 8832 ≈ n/11.3`.
+* `S` contains 65% of the 31-smooth numbers in `[8832, n]` and about 3–5% of each band `(n/(b+1), n/b]`.
+
+This is exactly the Erdős–Pomerance shape.
+
+**Proof attempt and where it stops.** Take an inclusion-minimal violator `S` and a prime class
+`B_p = {k ∈ S : P⁺(k) = p}`. Minimality gives `|N(S) \ N(S \ B_p)| ≤ |B_p| − 1`. Consider any class
+`p > √(n+L)` such that `S` has no element below `√(n+L)`. Then the targets of `B_p` are exclusive
+(Lemma 1), which contradicts feasibility of class `p`. So **a minimal violator without tiny elements
+is `√(n+L)`-smooth.** This is rigorous, but it is essentially Lemma 1 in Hall language.
+
+Pushing it down to medium `p` fails. Elements of other classes can divide multiples of `p` unless
+targets are routed by `P⁺(t)`, and Hall's theorem gives no such routing for free. The statement
+"every minimal violator is `O(log n)`-smooth" is equivalent in strength to the Erdős–Pomerance upper
+bound question. We did not find a way through.
