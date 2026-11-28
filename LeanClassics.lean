@@ -26,3 +26,4 @@ import LeanClassics.RiemannSeries
 import LeanClassics.ErdosGallai
 import LeanClassics.FibTwoAdic
 import LeanClassics.FibHarmonic
+import LeanClassics.FibCubes

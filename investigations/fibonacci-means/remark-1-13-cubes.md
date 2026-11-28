@@ -1,7 +1,12 @@
 # Infinitely many odd n with n | Σ_{i≤n} F_{3i}³ (Remark 1.13 of Mandal–Mohan)
 
-Rotem Ashkenazi, written with Claude. **This is a draft: the proof is checked by hand and numerically,
-but not yet in Lean.**
+Rotem Ashkenazi, written with Claude.
+
+**This is checked in Lean 4 with Mathlib:** `LeanClassics/FibCubes.lean`, theorem
+`FibCubes.infinite_odd_dvd_sum_cubes`. It depends only on the axioms `propext`, `Classical.choice`
+and `Quot.sound`. The Lean development includes a proof of Flynn-Connolly's congruence
+`4p ∣ F_{2p} + 1` (`FibCubes.four_mul_dvd_fib_two_mul_add_one`), via Frobenius in `𝔽_p[√5]`, and
+uses Mathlib's Dirichlet theorem. Nothing is assumed.
 
 Mandal and Mohan (arXiv:2611.32519) give the odd examples `n = 39, 63, 69, 207, 279` with
 `n | Σ_{i=1}^n F_{3i}³`. In Remark 1.13 they write that they do not know whether there are
