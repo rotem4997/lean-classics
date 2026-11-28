@@ -380,3 +380,21 @@ Weights that depend on the target alone cannot protect them, since what fails is
 So any explicit fractional matching must treat the large smooth `k` specially, and that is the core
 problem again. **Status:** no scheme found with a bounded ratio to `f`. The correct-order upper bound
 remains open.
+
+### Greedy placement (`greedy710.cpp`)
+
+The rule: go through `k = n, n−1, …, 1` and give each `k` its smallest free multiple in `(n, n+L]`.
+
+| n | L_greedy | L_greedy / f | ÷ n√(log n/log log n) | ÷ n√(log n) |
+|---|---|---|---|---|
+| 10⁴ | 26,000 | 1.26 | 1.28 | 0.86 |
+| 10⁵ | 294,243 | 1.30 | 1.36 | 0.87 |
+| 10⁶ | 3,185,392 | 1.30 | 1.39 | 0.86 |
+| 3·10⁶ | 9,936,263 | 1.31 | | |
+| 10⁷ | 35,461,957 | 1.36 | 1.47 | 0.88 |
+
+Greedy is within about 30% of optimal at every size tested. Normalised by `n√(log n)` it is flat,
+while normalised by the true order it creeps up. So greedy most likely runs at the
+**Erdős–Pomerance upper-bound order `n√log n`**, with a constant of about 0.87 against their 1.7398.
+It does not reach the conjectured order. Analysing greedy would at best reprove a sharper constant
+in the known bound. Beating the order needs a non-greedy placement of the large smooth `k`.
