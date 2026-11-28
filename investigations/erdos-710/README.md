@@ -361,3 +361,22 @@ Each `k` spreads weight 1 over its multiples in the window, and every target `t`
 with a ratio to `f` that stays bounded as `n` grows. Then prove its loads are at most 1 using
 Rankin-type estimates. A bounded ratio would give the correct-order upper bound
 `f(n) ≪ n√(log n / log log n)`, which would be new.
+
+### Formula fit: negative so far
+
+At `n = 10⁵`:
+
+| scheme | L needed / f |
+|---|---|
+| `W = min(1, (A / s_31(t))^β)`, where `s_31(t)` is the 31-smooth part of `t` (grid `A ∈ {30, 300, 3000}`, `β ∈ {0.5, 1}`) | 3.4–5.4 |
+| `K` steps of capped scaling from uniform, `K = 1, 2, 4` | 10.4 (no better than uniform) |
+| `K = 8` steps | 10.1 |
+
+Convergence near the critical window is slow (see the 400-iteration run above), because the
+binding constraints are the large smooth `k`. They have only 2–3 multiples, all of them smooth.
+Weights that depend on the target alone cannot protect them, since what fails is a property of `k`
+(its multiples are all heavy), not of a single `t`.
+
+So any explicit fractional matching must treat the large smooth `k` specially, and that is the core
+problem again. **Status:** no scheme found with a bounded ratio to `f`. The correct-order upper bound
+remains open.
