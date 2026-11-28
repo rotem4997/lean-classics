@@ -142,3 +142,38 @@ For `n = 10⁷` and `n = 10⁸` the bound does not change between `y = 61` and `
 likely exact. The normalized value rises steadily toward the Erdős–Pomerance lower constant
 `2/√e ≈ 1.213`, while the ratio to `n √log n` keeps falling. Both trends fit
 **`f(n) ~ (2/√e) n √(log n / log log n)`**.
+
+## The structural law, verified for every n ≤ 10⁴, and what blocks a proof
+
+**Exhaustive check** (`ystar.cpp`, output in `ystar*.txt`). For every `2 ≤ n ≤ 10000`, let `y*(n)` be
+the least prime `y` such that the `y`-smooth `k ∈ [1, n]` alone cannot be matched into the window of
+length `f(n) − 2`. For each `n`, the restricted problem then needs the full `f(n)`. Since restricting
+the left side never increases the required window, this proves `f(n) = f_{y*-smooth}(n)` for each such
+`n`, given the exact values (our code reproduces the OEIS b-file).
+
+* **`y*(n) ≤ 31` for all `n ≤ 10⁴`**, so `f(n)` is determined by the 31-smooth `k` throughout this
+  range.
+* The mean of `y*(n)` is about 23–24 for `n ≥ 3000`.
+* The maximum of `y*/log n` falls from about 6.0 (`n < 100`) to about 3.5 (`n` near 10⁴).
+
+**Why a proof by separation fails.** Every multiple of a non-smooth `k` is non-smooth, so it is
+tempting to match the smooth `k` only to smooth targets. That needs a much longer window
+(`hk710r.c`, mode 3):
+
+| n | smooth→smooth, y = 31 | smooth→smooth, y = 47 | f(n) |
+|---|---|---|---|
+| 10³ | 2025 | 1881 | 1817 |
+| 10⁴ | 25491 | 22301 | 20626 |
+| 10⁵ | 319051 | 262638 | 226701 |
+| 10⁶ | 3946404 | 3096899 | 2450305 |
+
+So the smooth `k` rely heavily on non-smooth targets. A proof must handle the interaction, for example
+through Hall's condition with a surplus argument. It cannot treat the two parts separately.
+
+**A heuristic explanation (self-similarity).** Group the non-smooth `k` by their largest prime
+`p = P⁺(k) > y`, writing `k = p·r`. Dividing by `p` turns the sub-problem for this group into the
+original problem at scale `n/p`, restricted to `P⁺(r) ≤ p`, with the same relative window `L/n`. Since
+`f(x)/x` is increasing, every such sub-problem has slack. The smooth `k` cannot be scaled down this
+way and form the irreducible core. Turning this into a proof requires controlling targets shared
+between different groups (those divisible by two primes `> y`) and with the smooth part. Those overlaps
+are not negligible: their density is about `log log n − log log y`.
