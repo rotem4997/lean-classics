@@ -1,3 +1,42 @@
+# STATUS (28 Nov 2026): PROBLEM 710 HAS BEEN SOLVED BY OTHERS
+
+**f(n) ~ (√2/e)·n·√(log n).**
+
+- Announced by David Turturean on 23 Sep 2026.
+- Lean formalization by Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer
+  (github.com/Ghuffy1/erdos710-lean, proof commit 7844854; mirror
+  github.com/Pixelneery/erdos710-lean, branch palomar-modules). Justin Sun Prize
+  submission JSP-000579.
+- Checked here on 28 Nov 2026:
+  - the statement matches the problem exactly (open interval, same definition as
+    formal-conjectures);
+  - all modules rebuild from source with the pinned toolchain;
+  - `#print axioms` on the final theorem shows only propext, Classical.choice, Quot.sound;
+  - no `sorry`, `axiom`, `native_decide` or metaprogramming;
+  - not done: our own `leanchecker` replay, and a review of their paper.
+
+**What this means for the work in this folder:**
+
+- **Superseded:** the conditional 1.6417 upper bound (`CONDITIONAL_PROOF.md`), the
+  reduction (`REDUCTION.md`), and the conjecture of order √(log n/log log n). That
+  conjecture was **wrong**: the true order is √log n, so the Erdős–Pomerance lower bound is
+  off by a factor of √(log log n).
+- **Still valid:**
+  - exact values f(10⁵) … f(10⁸), with the Lean-checked decomposition;
+  - rigorous lower bounds f(10¹⁰) > 3.015·10¹⁰ and f(10¹²) > 3.235·10¹²
+    (`LARGE_N_DATA.md`).
+
+  They agree with the theorem: f/(n√log n) falls 0.668 → 0.615 between 10⁵ and 10¹²,
+  heading toward √2/e = 0.520.
+- **Do not post** `open_question.json`. The isitsolved reports that describe #710 as open
+  need updating.
+
+**Lesson:** before working on a problem with a prize, search for recent claims first:
+announcements, arXiv, GitHub, the Justin Sun Prize list and isitsolved. The
+erdosproblems.com page still said "open" on 28 Nov 2026.
+
+---
+
 # Erdős 710: handoff for the next session (28 Nov 2026)
 
 **Goal of the next session:** prove that greedy (process `k = n, n−1, …, 1`, giving each `k` its
