@@ -1,8 +1,0 @@
-Proposed edit to OEIS A390246 (to be submitted by Rotem Ashkenazi from his own OEIS account)
-
-%C A390246 a(10^5) = 226701, a(10^6) = 2450305, a(3*10^6) = 7570501, a(10^7) = 26110551, a(10^8) = 276630465. Values up to 3*10^6 by exact bipartite matching (Hopcroft-Karp with binary search on k). For 10^7 and 10^8: the lower bound comes from the infeasibility of matching only the 61-smooth i in (n/32, n]; the upper bound comes from an explicit matching built by splitting off the indices with a prime factor p > sqrt(n+k), each of which forms an instance of the same problem at floor(n/p). - Rotem Ashkenazi, Nov 28 2026
-%H A390246 Rotem Ashkenazi, <a href="https://github.com/rotem4997/lean-classics/tree/main/investigations/erdos-710">Programs and certificates for large n</a>
-
-Notes before submitting:
-- Check the OEIS policy on AI assistance and disclose that the computation was done with Claude.
-- Large isolated values belong in a %C comment, not in the b-file, because a b-file must be contiguous.
