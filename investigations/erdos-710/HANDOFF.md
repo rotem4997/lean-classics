@@ -1,0 +1,38 @@
+# Erdős 710: handoff for the next session (28 Nov 2026)
+
+**Goal of the next session:** prove that greedy (process `k = n, n−1, …, 1`, giving each `k` its
+smallest free multiple in `(n, n+L]`) succeeds for `L = (c + o(1)) n√(log n)` with `c < 1.7398`.
+That would improve the Erdős–Pomerance (1980) upper-bound constant. Data says greedy behaves like
+`0.87 n√(log n)`. First read the Erdős–Pomerance upper-bound proof (Indag. Math. 42, 1980), since
+their argument is probably greedy-like.
+
+## Established (all in this folder, all pushed)
+- Exact values: f(10⁵)=226701, f(10⁶)=2450305, f(3·10⁶)=7570501, f(10⁷)=26110551, f(10⁸)=276630465.
+  - Up to 3·10⁶: `hk710.c`.
+  - 10⁷ and 10⁸: lower bounds from `smoothchk.cpp`, upper bounds from `decomp710.cpp`.
+- Lean: `LeanClassics/Erdos710Decomp.lean`, `Erdos710.decomposition` (large-prime split). It is
+  elementary and not Mathlib-worthy; it is a certified computational tool.
+- Structure:
+  - `ystar.cpp`: for all n ≤ 10⁴, f(n) is forced by the 31-smooth k.
+  - `sep710.cpp`: routing targets by P⁺(t) is lossless down to w ≈ 8.5 log n.
+  - `cls710.cpp`: each prime class has about 17% slack.
+  - `hk710v.c V`: the Hall violator at 10⁵ is all 31-smooth in (n/11.3, n].
+- Negative results:
+  - smooth→smooth separation needs 1.1–1.6× the window;
+  - explicit fractional weightings (`frac710.cpp`, `mwu710.cpp`) need 2.7× or more, and the ratio grows;
+  - greedy (`greedy710.cpp`) tracks n√log n, not the conjectured n√(log n/log log n).
+
+## Literature (checked 28 Nov 2026)
+- Problem 710: no progress since 1980.
+- Problem 711 (worst shift F(n)): van Doorn (Integers 2026), Kominers (arXiv:2607.10431),
+  Chen–Korsky (arXiv:2607.26450).
+
+## Published
+- isitsolved: iis:2611.00251, iis:2611.00257 and iis:2611.00262 (iis:2611.00259 was withdrawn).
+- Paper draft: Claude doc "Exact values of Erdős 710 at 10^7 and 10^8".
+- `open_question.json` is waiting for isitsolved to add a #710 problem slug (feedback FB-28).
+- OEIS skipped: their policy bans AI-written comments.
+
+## Constraints
+- Rotem wants the long-shot proof pushed but is watching usage.
+- Commits carry the Claude co-author trailer, except in formal-conjectures PRs.
