@@ -286,3 +286,29 @@ The problem therefore splits into independent single-class problems:
 by the `C log n`-smooth core alone. In addition, every class `p > C log n` has slack. Each class is a
 single Hall problem among smooth numbers, so it is the kind of statement that Ψ(x, y) counting can
 attack. That is a much better place to try a proof than the overlapping formulation.
+
+### Slack of each prime class (`cls710.cpp`)
+
+For each prime `p > w_sep`, `L_p` is the smallest window at which class `p` is feasible on its own:
+
+| n | max over classes of L_p / L | where |
+|---|---|---|
+| 10⁴ | 0.810 | p = 89 |
+| 10⁵ | 0.815 | p = 137 |
+| 10⁶ | 0.835 | p = 137 |
+
+Every class has about 17–19% slack, and the tightest class is always one of the smallest primes.
+The ratio matches `(f(N)/N) / (f(n)/n)` with `N = n/p`. For example, `f(7874)/7874 ≈ 2.0` against
+`f(10⁶)/10⁶ ≈ 2.45` gives 0.83. Class `p` therefore behaves like the full problem at scale `n/p`,
+and the smoothness restriction barely matters.
+
+**The reduction, stated honestly.** Assume two things:
+
+* **(M)** `f(x)/x` is eventually nondecreasing.
+* **(R)** Restricting both sides of a class to `P⁺ ≤ p` costs at most the observed few percent.
+
+Then `f(n)` equals the window forced by the `C log n`-smooth core. Both (M) and (R) are unproved,
+and (M) is about as deep as the original question. The asymptotic formula would then follow from
+the asymptotics of the core matching problem alone. Its lower bound is Erdős–Pomerance. Its upper
+bound, meaning "no Hall obstruction inside the core other than the counting one", is where the
+remaining difficulty sits.
