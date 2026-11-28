@@ -106,3 +106,35 @@ lattice-point error terms are controlled because the instances are tiny,
 - (b) read off the optimal dual weights and fit their shape;
 - (c) guess the continuum dual, prove it is feasible in the limit, giving the lower bound;
 - (d) build a matching primal, giving the upper bound.
+
+## 7. The shape of the violator: half-spaces (`half.cpp`)
+
+At n = 10⁸, refining the profile in §5 shows that membership falls off sharply in
+(number of primes > 13, Σ log p over them). It looks like a **linear cutoff in exponent
+space**: Σ_{p>a} e_p·log(p/a) ≤ θ.
+
+Exact Hall checks of such half-space sets S, with exact |N(S)|:
+
+- best found: a = 20–23, θ = 0.2–0.35, T = 9, giving a violation up to **λ = 2.558**;
+- plain smooth sets (the EP family) reach only 2.479;
+- the true threshold is 2.766.
+
+So half-spaces close about a third of the gap at 10⁸.
+
+## 8. Does the gain persist as n → ∞? (`saddle.py`, `asym2.py`)
+
+Counting method: write each number as (a-smooth part) × (rough part). The rough parts are
+tabulated exactly by (number of rough primes, total penalty); the smooth part comes from a
+1-D saddle point. Against the exact value Ψ(10⁸, 37) the error is 0.7%.
+
+Using the **containment** bound N(S) ⊂ {φ ≤ θ + Φ} with Φ = log(T(1+λ)/a), half-spaces
+do **not** beat plain smooth sets (log n = 18, 100). The containment bound is too loose. In
+the exact N(S), a target t needs a divisor m ≤ T(1+λ) with φ(t/m) ≤ θ. So the true
+condition is φ(t) − (largest penalty of a single prime of t below T(1+λ)) ≤ θ, which is
+much tighter than φ(t) ≤ θ + Φ.
+
+**Next:**
+1. Redo the asymptotic count with that sharper description of N(S): track the
+   largest-penalty prime in the rough-part dynamic program.
+2. If half-spaces still win in the limit, the EP constant 2/√e is improvable. That would
+   be a new lower-bound theorem and a real step toward the constant in the prize formula.
