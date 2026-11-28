@@ -39,3 +39,37 @@ integers `n+1, …, n+f−1`. So `f(n) = A219787(n) − n + 1`.
 ## Status
 
 This is data only. There is no Lean progress, because the formal statement is an asymptotic formula.
+
+## The bottleneck is smooth numbers (28 Nov 2026, morning)
+
+`hk710v.c` takes the critical window, the largest infeasible `L = f(n) − 2`, and extracts the
+Hall-violating set `S`: the left vertices reachable from the unmatched vertex by alternating paths, so
+that `|N(S)| = |S| − 1`.
+
+| n | \|S\| | range of S | largest prime factor in S |
+|---|---|---|---|
+| 10⁴ | 622 | `[1080, n]` | — |
+| 10⁵ | 2861 | `[8832, n]` (`n/11.3`) | 31; median 17; no primes in S |
+| 10⁶ | 7606 | `[93296, n]` (`n/10.7`) | — |
+
+At `n = 10⁵`, S contains 2852 of the 4388 31-smooth integers in `(n/11, n]`. `N(S)` consists of the
+smooth window integers, each having 2 to 11+ divisors in S. **The obstruction is that smooth `k` have
+their multiples concentrated on the few smooth integers in the window.**
+
+**Smooth Hall model** (`model.c`). Let `A(y,t) = #{k ∈ (n/t, n] : P⁺(k) ≤ y}`, and let `B(L)` count the
+window integers that have such a divisor. Hall's condition fails while `B(L) < A`, which gives
+`f(n) ≥ max_{y,t} L*(y,t) + 1`.
+
+| n | model bound | f(n) | ratio | maximizing (y, t) |
+|---|---|---|---|---|
+| 10³ | 1696 | 1817 | 0.933 | (13, 7) |
+| 10⁴ | 19401 | 20626 | 0.941 | (23, 10) |
+| 10⁵ | 213876 | 226701 | 0.943 | (23, 10) |
+
+The bound captures about 94% of `f(n)`, and the ratio is stable. The optimal S is a subset of the
+smooth numbers in `(n/t, n]`, not all of them, which explains the gap.
+
+**A possible route to an asymptotic.** If refined smooth-number Hall sets give `f(n)` up to a factor
+`1 + o(1)`, the asymptotic of `f(n)` reduces to an optimization over de Bruijn–Hildebrand smooth-number
+counts `Ψ(x, y)`. Ford's results on integers with a divisor in an interval are another candidate
+tool. This is a research direction, not a result.
