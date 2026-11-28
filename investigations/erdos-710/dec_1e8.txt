@@ -1,0 +1,5 @@
+n=100000000 L=276630464 z=19407 sieve done
+part0: |K|=40124900 targets=84153861 edges=656124519
+n=100000000 L=276630464 z=19407 part0 |K|=40124900 matched=40124900 OK(verified)
+parts p in (z,n]: 5759258 primes, 0 failures; min window/N ratio 2.500 at p=47078809 (N=2)
+CERTIFIED: f(n) <= L+1

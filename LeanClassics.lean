@@ -29,3 +29,4 @@ import LeanClassics.FibHarmonic
 import LeanClassics.FibCubes
 import LeanClassics.FibApparition
 import LeanClassics.SophieGermainCounterexample
+import LeanClassics.Erdos710Decomp

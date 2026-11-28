@@ -181,3 +181,53 @@ are not negligible: their density is about `log log n − log log y`.
 **Stability at 10⁹.** With y = 97 (2,443,359 smooth k), the bound is again `f(10⁹) ≥ 2916887976`, the
 same value as with y = 61. This is the same stability pattern seen at 10⁷ and 10⁸, so this value is very
 likely exact. It is still a rigorous lower bound, not a proof of equality.
+
+## Large-prime decomposition: a proof for p > √(n+L), and exact f(10⁷), f(10⁸)
+
+This turns the self-similarity heuristic into a theorem in the range where the groups do not
+overlap.
+
+**Lemma (Lean: `LeanClassics/Erdos710Decomp.lean`, `Erdos710.decomposition`; axioms: propext,
+Classical.choice, Quot.sound).** Let `n + L ≤ z²`. The full problem on `(n, n+L]` is feasible as
+soon as both of the following hold:
+
+1. **Part 0:** the `z`-smooth `k ≤ n` can be matched to distinct `z`-smooth targets.
+2. **Part p, for each prime `p > z`:** `r ∈ [1, n/p]` can be matched to distinct `m` with `r | m`
+   and `n < pm ≤ n+L`.
+
+A target `t ≤ z²` has at most one prime factor `> z`, so the parts use disjoint targets. Every
+non-smooth `k ≤ n` equals `p·r` with `p = P⁺(k) > z` and `r ≤ n/p`. So each Part p is the original
+problem at scale `n/p` with the same relative window.
+
+**Necessity, almost.** A `z`-smooth `k ≥ z` never divides a multiple of a prime `p > z` inside the
+window. Such a multiple would be at least `k·p > z²`. So restricting Part 0 to smooth targets only
+affects the fewer than `z ≈ 2√n` "tiny" `k < z`, and each of those has thousands of choices.
+
+**Certificates (`decomp710.cpp`; every matching is re-verified edge by edge).** At `L = f(n) − 1`:
+
+| n | z | z-smooth k | primes p > z | result |
+|---|---|---|---|---|
+| 10⁴ | 175 | 4,854 | 1,189 | certified (equals known f) |
+| 10⁵ | 572 | 45,070 | 9,487 | certified |
+| 10⁶ | 1,858 | 428,222 | 78,215 | certified |
+| 10⁷ | 6,010 | 4,130,785 | 663,795 | certified, so **f(10⁷) ≤ 26110551** |
+| 10⁸ | 19,407 | 40,124,900 | 5,759,258 | certified, so **f(10⁸) ≤ 276630465** |
+
+Together with the rigorous smooth lower bounds (`smoothchk.cpp`: the 61-smooth `k ∈ (n/32, n]` are
+infeasible at `L = f − 2`), this gives two new exact values:
+
+> **f(10⁷) = 26 110 551** and **f(10⁸) = 276 630 465.**
+
+Every Part p had slack: the smallest ratio window/N was 2.0–2.5, reached at tiny N, against
+f(N)/N ≤ 2.3 for those N.
+
+**What is still missing for all n (the proof gap).**
+
+1. *Medium primes, y < p ≤ √(n+L).* A target can be divisible by two such primes, so the groups
+   overlap. This is where the conjectured `O(log n)`-smooth law lives.
+2. *Uniformity in the shift.* Part p starts at `n/p`, not at `N`. An induction needs
+   `F(N) := max over starts x ≥ N` of the required window, together with
+   `F(N)/N ≤ (L/n)` for `N < √(n+L)`. The known Erdős–Pomerance upper bound `O(N√log N)` is too
+   weak by a `√log log` factor to close this unconditionally.
+3. *Tiny k.* We need a general argument that the `k < z` can always avoid targets with a prime
+   factor `> z`.
