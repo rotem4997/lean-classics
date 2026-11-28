@@ -6,6 +6,15 @@ That would improve the Erdős–Pomerance (1980) upper-bound constant. Data says
 `0.87 n√(log n)`. First read the Erdős–Pomerance upper-bound proof (Indag. Math. 42, 1980), since
 their argument is probably greedy-like.
 
+## Update (28 Nov 2026, later session)
+See `UPPER_BOUND_NOTES.md`.
+- EP's 1.7398 is reproduced exactly by a load model (`ub_model.py`). Its binding constraint is
+  the class of multiples of the single large-range multiplier; without that class the method
+  gives 0.763.
+- New "stacked prime chain" (μ(k) ≈ (n/k)², consecutive primes) gives C ≈ 1.25 in the model.
+- Two gaps remain: prime-gap regularity (fix: P⁺-indexed spreading plus Huxley), and
+  re-routing collisions. Greedy itself was not analysed.
+
 ## Established (all in this folder, all pushed)
 - Exact values: f(10⁵)=226701, f(10⁶)=2450305, f(3·10⁶)=7570501, f(10⁷)=26110551, f(10⁸)=276630465.
   - Up to 3·10⁶: `hk710.c`.
